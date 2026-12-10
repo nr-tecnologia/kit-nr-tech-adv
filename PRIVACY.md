@@ -29,4 +29,4 @@ O advogado é o controlador dos dados dos seus clientes e decide o que enviar ao
 
 ## Contato
 
-Dúvidas e solicitações: abra uma issue no repositório do plugin no GitHub, `nr-tecnologia/kit-nr-tech-adv`.
+Dúvidas e solicitações: abra uma issue no repositório do plugin no GitHub.
