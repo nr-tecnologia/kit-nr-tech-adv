@@ -12,19 +12,17 @@ do PJe frequentemente vêm truncados: o arquivo pode conter documentos posterior
 ao último movimento listado. Conferir sempre as últimas páginas do PDF, e não
 apenas o sumário.
 
-```bash
-pdfinfo arquivo.pdf                       # nº de páginas
-pdftotext -layout arquivo.pdf saida.txt   # ou em segmentos de 150 páginas
-tail -150 saida.txt                       # <- passo que não pode ser pulado
-grep -n "Num. 2[0-9]\{8\}" saida.txt      # IDs mais recentes
-```
+Passos:
 
-**Documentos escaneados não saem no `pdftotext`.** Autos de infração, DOFs,
+1. Ver quantas páginas o PDF tem.
+2. Extrair o texto do PDF inteiro, preservando o layout (em autos muito longos, em segmentos de 150 páginas).
+3. Ler as últimas 150 linhas do texto extraído. Este passo não pode ser pulado.
+4. Procurar os identificadores de documento mais recentes (no PJe, o padrão `Num.` seguido do número do documento).
+
+**Documentos escaneados não saem na extração de texto.** Autos de infração, DOFs,
 laudos e certidões costumam ser imagem. Localizar a página física e rasterizar:
 
-```bash
-pdftoppm -jpeg -r 130 -f PAG -l PAG arquivo.pdf saida
-```
+Gerar uma imagem só daquela página, em resolução legível, e ler a imagem.
 
 Nunca afirmar que um documento não existe, ou que nada consta dele, sem tê-lo
 aberto. Se não foi possível ler, dizer isso ao advogado e não afirmar nada

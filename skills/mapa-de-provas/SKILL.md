@@ -1,6 +1,6 @@
 ---
 name: mapa-de-provas
-description: Lê todos os PDFs da pasta autos/ do caso, com agentes em paralelo por grupo de prova, e salva em analise/mapa-de-provas.md a cronologia, cada fato com documento e folha, e a tabela do que não bate entre os documentos. Fecha com um resumo curto do que há de mais forte e dos pontos fracos do nosso lado. Mapeamento rápido em Markdown, para trabalho interno. Use quando pedir "mapa de provas", "mapeia as provas", "o que os autos provam". Para cronologia formatada em .docx, com matriz de força probatória e mapa de testemunhas, use cronologia-probatoria.
+description: Lê todos os PDFs da pasta autos/ do caso, grupo por grupo de prova, e salva em analise/mapa-de-provas.md a cronologia, cada fato com documento e folha, e a tabela do que não bate entre os documentos. Fecha com um resumo curto do que há de mais forte e dos pontos fracos do nosso lado. Mapeamento rápido em Markdown, para trabalho interno. Use quando pedir "mapa de provas", "mapeia as provas", "o que os autos provam". Para cronologia formatada em .docx, com matriz de força probatória e mapa de testemunhas, use cronologia-probatoria.
 ---
 
 # Mapa de provas
@@ -9,16 +9,16 @@ Produz um arquivo: `analise/mapa-de-provas.md`, na pasta do caso em que a sessã
 
 ## Regras que valem do começo ao fim
 
-1. **`autos/` é somente leitura.** Não altere, renomeie, mova, apague nem crie nada ali. Texto extraído, imagens de página e qualquer arquivo intermediário vão para a pasta temporária da sessão, nunca para `autos/`. Repita esta regra no pedido de cada agente.
+1. **`autos/` é somente leitura.** Não altere, renomeie, mova, apague nem crie nada ali. Texto extraído, imagens de página e qualquer arquivo intermediário vão para a pasta temporária da sessão, nunca para `autos/`. Vale para a leitura de todos os grupos.
 2. **Todo fato vem com documento e folha.** Formato: `(nome do documento, fl. N)`. Sem prova nos autos, escreva "sem prova nos autos" e não afirme o fato.
 3. **Não presuma.** Não complete lacuna. Não deduza data, valor ou nome que não esteja escrito em documento. Trecho ilegível se registra como "ilegível", com a folha.
 4. **Não cite jurisprudência.** O mapa é de fatos e provas. Se um precedente fizer falta, deixe o marcador `[PESQUISAR PRECEDENTE: tema]`.
-5. **O CLAUDE.md do caso prevalece.** Leia-o antes de começar. Ele diz qual é o nosso lado e pode trazer regras de citação, de pasta e de redação. Se conflitar com esta skill, siga o CLAUDE.md, salvo as regras 1 a 4 acima, que não cedem.
+5. **As instruções do caso prevalecem.** Se a pasta do caso tiver um arquivo de instruções, leia-o antes de começar. Ele diz qual é o nosso lado e pode trazer regras de citação, de pasta e de redação. Se conflitar com esta skill, siga as instruções do caso, salvo as regras 1 a 4 acima, que não cedem.
 6. **Português direto, frases curtas.**
 
 ## Passo 1. Preparar
 
-- Leia o CLAUDE.md do caso, se existir. Identifique o nosso lado (autor, réu, consumidor, empresa etc.). Se nenhum documento disser, pergunte ao usuário antes do resumo final. O resto do trabalho segue sem esperar a resposta.
+- Leia as instruções do caso, se existirem. Identifique o nosso lado (autor, réu, consumidor, empresa etc.). Se nenhum documento disser, pergunte ao usuário antes do resumo final. O resto do trabalho segue sem esperar a resposta.
 - Liste todos os PDFs de `autos/`, incluindo subpastas. Anote o número de páginas de cada um.
 - Se não houver pasta `autos/` ou ela não tiver PDFs, pare e avise o usuário.
 - Se `analise/mapa-de-provas.md` já existir, leia-o antes de sobrescrever. Avise no resumo final que a versão anterior foi substituída.
@@ -40,12 +40,12 @@ Critérios:
 
 - Todo PDF entra em exatamente um grupo. Nenhum fica de fora.
 - Entre 3 e 6 grupos. Com poucos documentos, menos grupos.
-- PDF muito longo (mais de 100 páginas, em regra) pode ser um grupo sozinho ou ser dividido por intervalo de folhas entre agentes.
+- PDF muito longo (mais de 100 páginas, em regra) pode ser um grupo sozinho ou ser lido em partes, por intervalo de folhas.
 - Peças processuais ficam em grupo próprio. O que a parte alega não é fato provado.
 
-## Passo 3. Leitura em paralelo
+## Passo 3. Leitura por grupo
 
-Dispare um agente por grupo, todos na mesma mensagem, para rodarem em paralelo. Se a ferramenta de agentes não estiver disponível, leia os grupos em sequência, com as mesmas regras. Cada agente começa sem contexto. O pedido de cada um precisa conter:
+Leia um grupo de cada vez, do começo ao fim, antes de passar ao próximo. Para cada grupo, tenha à mão:
 
 - o caminho absoluto da pasta do caso e a lista dos PDFs do seu grupo;
 - qual é o nosso lado;
@@ -53,7 +53,7 @@ Dispare um agente por grupo, todos na mesma mensagem, para rodarem em paralelo. 
 - a ordem de ler **todas as páginas** de cada PDF. Página digitalizada sem texto se lê como imagem ou com OCR, com saída na pasta temporária;
 - a regra de numeração de folha (abaixo);
 - o formato de devolução (abaixo);
-- a ordem de **não gravar nada no caso**. O agente devolve o resultado na resposta. Só o agente principal escreve o mapa.
+- a ordem de **não gravar nada no caso** durante a leitura. O resultado de cada grupo fica anotado na conversa; o mapa só é escrito no passo 5.
 
 ### Numeração de folha
 
@@ -61,7 +61,7 @@ Dispare um agente por grupo, todos na mesma mensagem, para rodarem em paralelo. 
 - Se não existir, use a página do PDF e escreva `p. N` em vez de `fl. N`.
 - Não misture os dois sistemas sem avisar. A convenção adotada vai no cabeçalho do mapa.
 
-### Formato de devolução de cada agente
+### Formato do resultado de cada grupo
 
 Para cada documento:
 
@@ -73,13 +73,13 @@ Para cada documento:
 
 ## Passo 4. Consolidar e cruzar
 
-Este passo é do agente principal. Não o delegue.
+Faça este passo só depois de ler todos os grupos.
 
 - Junte os fatos em ordem cronológica.
 - Cruze os dados de conferência entre todos os documentos: mesma data, mesmo valor, mesmo nome, mesmo número, mesmo endereço, mesma conta? Cada diferença vira linha da tabela de divergências.
 - Compare o que as peças processuais alegam com o que os documentos mostram. Alegação sem documento que a sustente entra na tabela de divergências ou na lista de lacunas.
-- Antes de registrar uma divergência, e antes de apontar qualquer ponto como forte ou fraco, abra o PDF e confira você mesmo as folhas citadas. Erro de leitura de um agente não pode virar contradição dos autos.
-- Se um agente falhar ou devolver leitura incompleta, refaça a leitura daquele grupo. Não entregue mapa com documento não lido sem dizer isso com destaque.
+- Antes de registrar uma divergência, e antes de apontar qualquer ponto como forte ou fraco, abra o PDF e confira você mesmo as folhas citadas. Erro de leitura não pode virar contradição dos autos.
+- Se a leitura de um grupo ficou incompleta, refaça a leitura daquele grupo. Não entregue mapa com documento não lido sem dizer isso com destaque.
 
 ## Passo 5. Gravar `analise/mapa-de-provas.md`
 

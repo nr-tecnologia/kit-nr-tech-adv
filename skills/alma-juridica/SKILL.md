@@ -19,7 +19,7 @@ Antes de iniciar, verifique a pasta de trabalho: se já houver entrevista em
 andamento, vá para **Continuar** em vez de recomeçar.
 
 Arquivos de apoio: `references/roteiro-entrevista.md` (perguntas e blocos A a H)
-e `references/templates.md` (modelos de ALMA.md, VOZ.md e MEMORIA.md).
+`references/templates.md` (modelos de ALMA.md, VOZ.md e MEMORIA.md)
+e `references/analise-pecas.md` (análise das peças autorais).
 
-Para analisar as peças autorais em segundo plano, use o agente `extrator-corpus`
-deste plugin.
+Para analisar as peças autorais, siga `references/analise-pecas.md`.

@@ -39,7 +39,7 @@
 
 ## Perguntas fechadas (usar cartão de escolha)
 
-Apenas estas vão em cartão clicável (AskUserQuestion), no aquecimento:
+Apenas estas vão em cartão clicável, no aquecimento:
 - Área(s) de atuação principal (múltipla escolha).
 - Peça que mais redige.
 - Registros de voz que usa no dia a dia: peça formal, sustentação oral, aula/palestra, cliente por WhatsApp, institucional/redes (múltipla escolha).

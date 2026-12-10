@@ -1,8 +1,8 @@
 # Política de Privacidade — Kit NR Tech Adv
 
-Última atualização: 19 de novembro de 2026.
+Última atualização: 10 de dezembro de 2026.
 
-O Kit NR Tech Adv é um conjunto de instruções (skills) e um agente para o Claude. Ele não tem servidor, banco de dados ou serviço próprio, e a NR Tecnologia não recebe nenhum dado de quem usa o plugin.
+O Kit NR Tech Adv é um conjunto de instruções (skills) para o Claude. Ele não tem servidor, banco de dados ou serviço próprio, e a NR Tecnologia não recebe nenhum dado de quem usa o plugin.
 
 ## O que o plugin lê
 
@@ -15,8 +15,7 @@ Arquivos de trabalho na pasta do próprio usuário, por exemplo o mapa de provas
 ## O que sai da sessão
 
 - Buscas na web em fontes oficiais (sites dos tribunais e do Planalto) para conferir citações jurídicas. As buscas usam termos jurídicos e não devem conter dados de clientes.
-- Instalação de bibliotecas públicas (npm, pip) quando o Claude precisa gerar ou conferir documentos.
-- Se o usuário tiver um conector de jurisprudência instalado (ex.: TribuJus), as consultas a ele seguem a política de privacidade daquele conector.
+- Se o usuário tiver um conector de jurisprudência (ex.: TribuJus), as consultas a ele seguem a política de privacidade daquele conector.
 
 O tratamento dos dados dentro do Claude segue a política de privacidade da Anthropic e as configurações da conta do usuário.
 
@@ -30,4 +29,4 @@ O advogado é o controlador dos dados dos seus clientes e decide o que enviar ao
 
 ## Contato
 
-Dúvidas e solicitações: abra uma issue em https://github.com/nr-tecnologia/kit-nr-tech-adv/issues
+Dúvidas e solicitações: abra uma issue no repositório do plugin no GitHub, `nr-tecnologia/kit-nr-tech-adv`.

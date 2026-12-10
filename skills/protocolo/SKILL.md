@@ -86,30 +86,11 @@ A skill não conhece suspensões de prazo nem feriados locais que não estejam n
 
 Processos eletrônicos costumam trazer no rodapé de cada folha o identificador do documento e a página (por exemplo `Num. <ID> - Pág. <n>`). Esse é o endereço que a peça vai citar. Construir o mapa antes de ler.
 
-```bash
-W=/tmp/protocolo-autos   # pasta de trabalho temporária; nunca dentro de autos/
-mkdir -p "$W" && pdftotext -layout autos.pdf "$W/autos.txt"
-```
+Passos:
 
-```python
-# clean.txt: uma página por bloco, sem linhas de assinatura eletrônica
-import re, os
-W='/tmp/protocolo-autos'
-t=open(f'{W}/autos.txt').read().split('\f')
-out=[]
-for i,p in enumerate(t):
-    ls=[l.strip() for l in p.splitlines()]
-    ls=[l for l in ls if l and not re.match(r'^(https://|Número do documento|[A-Za-z0-9+/=]{60,}$)',l)]
-    out.append(f'=====PAG {i+1}\n'+'\n'.join(ls))
-open(f'{W}/clean.txt','w').write('\n'.join(out))
-```
-
-```python
-# mapa: página do PDF -> (ID, pág. no sistema). Ajuste a expressão ao rodapé do seu tribunal.
-for i,p in enumerate(t):
-    m=re.findall(r'Num\.\s*(\d+)\s*-\s*P[áa]g\.\s*(\d+)',p)
-    if m: print(i+1, m[-1])
-```
+1. Extrair o texto do PDF dos autos preservando o layout, numa pasta de trabalho temporária da sessão (nunca dentro de `autos/`).
+2. Montar um texto limpo com uma página por bloco, cada bloco começando por um marcador com o número da página do PDF, e sem as linhas de assinatura eletrônica (linhas de endereço de validação, "Número do documento" e sequências longas de letras e números).
+3. Montar o mapa página do PDF → (ID do documento, página no sistema), lendo o último rodapé `Num. <ID> - Pág. <n>` de cada página.
 
 - Se o rodapé do seu tribunal for diferente (por exemplo "fls." ou "evento"), adaptar a expressão e avisar o advogado de qual padrão foi usado.
 - Listar as páginas sem texto (menos de 80 caracteres). São imagens: renderizar e ler visualmente quando o conteúdo importar.
@@ -194,15 +175,7 @@ Montar o .docx, converter para PDF e conferir **todas** as páginas renderizadas
 
 ### 6.1 Toda citação entre aspas existe nos autos
 
-```python
-import re, os, docx   # python-docx: se faltar, pedir autorização antes de instalar
-W='/tmp/protocolo-autos'
-peca=' '.join(p.text for p in docx.Document('peca.docx').paragraphs)
-T=re.sub(r'\s+',' ',open(f'{W}/clean.txt').read()).lower()
-for q in re.findall(r'[“"](.+?)[”"]',peca):
-    ok=re.sub(r'\s+',' ',q).lower() in T
-    print('OK ' if ok else 'XX ',q[:100])
-```
+Extrair da peça todas as citações entre aspas (retas ou curvas) e procurar cada uma no texto limpo dos autos, ignorando maiúsculas e diferenças de espaço. Listar cada citação marcada como OK (achada) ou XX (não achada).
 
 O que der XX: ou está em página-imagem (conferir visualmente e registrar), ou é erro (corrigir).
 
@@ -210,23 +183,7 @@ O que der XX: ou está em página-imagem (conferir visualmente e registrar), ou 
 
 Localizador: recebe `[ID, pág, palavra-chave]` e mostra o trecho da página.
 
-```python
-import re,sys,json,os
-W='/tmp/protocolo-autos'
-L=open(f'{W}/clean.txt').read().split('\n'); pages=[];cur=[]
-for l in L:
-    if l.startswith('=====PAG'):
-        if cur: pages.append(cur)
-        cur=[l]
-    else: cur.append(l)
-pages.append(cur); D={}
-for pg in pages:
-    m=re.findall(r'Num\. (\d+) - Pág\. (\d+)',' '.join(pg))
-    if m: D[(m[-1][0],int(m[-1][1]))]=re.sub(r'\s+',' ',' '.join(pg[1:]))
-for i,p,kw in json.loads(sys.argv[1]):
-    t=D.get((i,p),''); h=t.lower().find(kw.lower())
-    print(i,p,kw,'OK' if h>=0 else 'NÃO ACHADO', t[max(0,h-150):h+150] if h>=0 else '')
-```
+Para cada remissão no formato `[ID, pág, palavra-chave]`, localizar no texto limpo a página que tem aquele ID e aquela página no rodapé, procurar a palavra-chave nela e mostrar cerca de 150 caracteres antes e depois. Se a palavra não estiver lá, marcar NÃO ACHADO.
 
 Extrair da peça todas as frases com remissão a documento ou página e rodar cada uma no localizador. Trecho que atravessa duas páginas: citar as duas.
 

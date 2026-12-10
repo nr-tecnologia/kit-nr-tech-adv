@@ -57,8 +57,8 @@ percentual de êxito.
 
 ## Montagem
 
-O Claude escreve, na pasta do caso, um `gerar.js` com a biblioteca `docx` do
-npm (`npm i docx`) e monta a peça seguindo **exatamente** os valores de
+O Claude escreve, na pasta do caso, um `gerar.js` que usa a biblioteca `docx`
+para JavaScript e monta a peça seguindo **exatamente** os valores de
 `references/design-system.md` (página, fontes, cores, espaçamentos, header,
 footer e cada componente). Dados do escritório vêm do `escritorio.json`.
 Não improvisar medidas: tudo que não estiver no design system fica de fora.
@@ -93,7 +93,7 @@ Justificar bloco curto estica as palavras e denuncia acabamento ruim. Abaixo de
 
 - Logo: `ImageRun` com `type: "png"` (ou `"jpg"`), senão a imagem sai quebrada.
 - Metadados: `creator` e `lastModifiedBy` com o `nome` do escritorio.json.
-- Converter para PDF (`soffice --headless --convert-to pdf peca.docx`) e
+- Converter para PDF pelo LibreOffice e
   conferir **todas** as páginas: quebras, tabelas mal alinhadas, texto
   encostado em filete, assinatura órfã, rótulo quebrando em duas linhas.
 
@@ -154,19 +154,9 @@ Justificar bloco curto estica as palavras e denuncia acabamento ruim. Abaixo de
 ## Dados do escritório (escritorio.json)
 
 Na primeira peça, perguntar os dados ao advogado e salvar `escritorio.json` na
-pasta do caso. Modelo em
-`escritorio.exemplo.json`:
-
-```json
-{
-  "nome": "Escritório Modelo Advocacia",
-  "cidade": "Cidade/UF",
-  "advogados": [["Nome do Advogado", "OAB/UF 00.000"]],
-  "endereco": "Rua Exemplo, 100 • Centro • Cidade – UF • CEP 00.000-000",
-  "contatos": "(00) 0 0000-0000 • contato@exemplo.adv.br",
-  "logo": "logo.png"
-}
-```
+pasta do caso, no formato do modelo `escritorio.exemplo.json`: `nome`,
+`cidade`, `advogados` (lista de pares nome e inscrição na OAB), `endereco`,
+`contatos` e `logo` (opcional).
 
 Sem `logo`, o header sai com o nome do escritório em caixa alta. Sem arquivo,
 a peça sai com os dados fictícios do exemplo: **nunca protocolar assim**.

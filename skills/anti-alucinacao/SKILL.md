@@ -79,7 +79,7 @@ Para qualquer dado da Categoria B, **antes de escrevê-lo**, executar:
 
 ```
 [1] web_search com termos específicos do julgado/dispositivo
-[2] Tentar fonte primária: stj.jus.br, stf.jus.br, planalto.gov.br,
+[2] Tentar fonte primária: sites oficiais do STJ e do STF, portal do Planalto,
     sites oficiais de TJs/TRFs, DJe
 [3] Fontes secundárias (Migalhas, ConJur, Dizer o Direito, JusBrasil)
     servem só para LOCALIZAR o julgado (número, órgão, data)
@@ -89,7 +89,7 @@ Para qualquer dado da Categoria B, **antes de escrevê-lo**, executar:
 
 **Casos especiais:**
 - **Súmulas:** verificar texto literal em fonte oficial do tribunal emissor
-- **Temas STJ/STF:** verificar número e enunciado em scon.stj.jus.br ou portal.stf.jus.br
+- **Temas STJ/STF:** verificar número e enunciado na pesquisa de jurisprudência do STJ (SCON) ou no portal do STF
 - **Leis estaduais [do seu estado]:** verificar em assembleia/diário oficial estadual
 - **Doutrina:** confirmar autor, obra e ano; se não achar → remover atribuição nominal
 
@@ -229,7 +229,7 @@ Cálculos prescricionais são área de **risco máximo de erro**. Procedimento o
 ### ❌ PADRÃO 1: "Jurisprudência consolidada"
 **Errado:** "É entendimento consolidado do STJ que [tese X], conforme AgRg no REsp 1.234.567/SP."
 **Por quê:** O número pode ser inventado. "Consolidado" é palavra que disfarça falta de fonte.
-**Certo:** verificar em scon.stj.jus.br **antes** de afirmar consolidação. Se houver, citar com número real. Se não, escrever "há precedentes nesse sentido" sem inventar número.
+**Certo:** verificar na pesquisa de jurisprudência do STJ (SCON) **antes** de afirmar consolidação. Se houver, citar com número real. Se não, escrever "há precedentes nesse sentido" sem inventar número.
 
 ### ❌ PADRÃO 2: "Composição de ementa"
 **Errado:** Pegar pedaços de 3 ementas reais e juntar em uma "ementa-síntese".
@@ -259,7 +259,7 @@ Cálculos prescricionais são área de **risco máximo de erro**. Procedimento o
 ### ❌ PADRÃO 7: "Tema sem número confirmado"
 **Errado:** "É tese fixada em recurso repetitivo..."
 **Por quê:** Tema repetitivo tem número específico.
-**Certo:** conferir Tema STJ/STF em scon.stj.jus.br/repetitivos ou portal.stf.jus.br/temas-repercussao-geral.
+**Certo:** conferir Tema STJ/STF na página de recursos repetitivos do STJ ou na de temas de repercussão geral do STF.
 
 ---
 
