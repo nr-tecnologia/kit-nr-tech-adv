@@ -304,8 +304,7 @@ Esta skill não é apenas boa prática técnica — é dever ético do advogado.
 - **Art. 34, XIV, EOAB:** é infração deturpar o teor de dispositivo de lei, citação doutrinária ou de julgado.
 - **Código de Ética e Disciplina da OAB, art. 2º, parágrafo único, II e III:** atuar com veracidade, lealdade e boa-fé, e velar pela reputação pessoal e profissional.
 
-Uma citação inventada por i.a. não deixa de ser responsabilidade do advogado que assina a peça. **A i.a. é ferramenta — a responsabilidade profissional é sempre humana.**
+Uma citação inventada por IA não deixa de ser responsabilidade do advogado que assina a peça. **A IA é ferramenta — a responsabilidade profissional é sempre humana.**
 
 ---
 
-*Licença CC BY-NC 4.0.*

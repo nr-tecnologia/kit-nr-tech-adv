@@ -48,4 +48,4 @@ A política de privacidade está na página do plugin no diretório e no arquivo
 
 ## Licença
 
-CC BY-NC 4.0: use, adapte e compartilhe com crédito; revenda não é permitida.
+Creative Commons Atribuição-NãoComercial: use, adapte e compartilhe com crédito; revenda não é permitida.
