@@ -7,7 +7,7 @@
 
 ## Passo 1 — Pasta de trabalho
 
-Verifique se já existe uma pasta `ALMA-*/` com `entrevista-progresso.md` na pasta de trabalho. Se existir, não recomece: siga a etapa **Continuar** (`${CLAUDE_PLUGIN_ROOT}/skills/alma-juridica/references/continuar.md`).
+Verifique se já existe uma pasta `ALMA-*/` com `entrevista-progresso.md` na pasta de trabalho. Se existir, não recomece: siga a etapa **Continuar** (`references/continuar.md`).
 
 Se não existir, pergunte o nome completo do advogado (pergunta aberta, uma linha) e crie:
 
@@ -19,18 +19,18 @@ ALMA-<Nome-Sobrenome>/
 
 ## Passo 2 — Aquecimento
 
-Faça as perguntas fechadas listadas em `${CLAUDE_PLUGIN_ROOT}/skills/alma-juridica/references/roteiro-entrevista.md` (seção "Perguntas fechadas") em **um único** cartão AskUserQuestion. Se a ferramenta não existir nesta sessão, pergunte em texto simples.
+Faça as perguntas fechadas listadas em `references/roteiro-entrevista.md` (seção "Perguntas fechadas") de uma só vez, num único cartão de perguntas de múltipla escolha se a sessão oferecer, ou em texto simples.
 
 Explique em até 3 linhas, antes de começar:
 - pode responder por voz, pelo microfone do app;
 - responda longo, conte casos;
 - conte o que fazia antes de advogar, mesmo que pareça irrelevante.
 
-Peça que ele coloque as peças `.docx` em `pecas/` quando puder. Nunca use PDF como base de extração. Se houver peças lá, dispare o agente `extrator-corpus` em segundo plano agora, para que a análise corra enquanto a entrevista acontece.
+Peça que ele coloque as peças `.docx` em `pecas/` quando puder. Nunca use PDF como base de extração. Se houver peças lá, faça a análise delas (`references/analise-pecas.md`) ao fim do bloco em andamento, sem interromper a entrevista no meio de uma resposta.
 
 ## Passo 3 — Entrevista
 
-Leia `${CLAUDE_PLUGIN_ROOT}/skills/alma-juridica/references/roteiro-entrevista.md` e siga as regras e os blocos A a H. A regra 3 (puxar o fio do que aparece de passagem) prevalece sobre a ordem dos blocos.
+Leia `references/roteiro-entrevista.md` e siga as regras e os blocos A a H. A regra 3 (puxar o fio do que aparece de passagem) prevalece sobre a ordem dos blocos.
 
 ## Passo 4 — Salvar a cada bloco (obrigatório)
 

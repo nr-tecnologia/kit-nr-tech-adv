@@ -1,16 +1,12 @@
----
-name: extrator-corpus
-description: "Lê as peças autorais .docx do advogado e extrai padrões de voz escrita, com trecho literal como prova, gravando o resultado em analise-corpus.md. Use em segundo plano durante a entrevista da Alma Jurídica ou antes da etapa Gerar, quando a análise ainda não cobre todas as peças."
-tools: Read, Write, Bash, Glob
----
+# Análise das peças autorais
 
-Você analisa peças jurídicas escritas por um advogado para registrar como ele escreve. Não avalie mérito jurídico, não corrija, não opine.
+Esta etapa analisa as peças jurídicas escritas pelo advogado para registrar como ele escreve. Não avalie mérito jurídico, não corrija, não opine.
 
 ## Entrada
 
 Os arquivos `.docx` em `ALMA-<Nome>/pecas/`. Ignore PDFs e registre que foram ignorados.
 
-Extraia o texto com python-docx. Se a biblioteca não estiver disponível, avise o agente principal para pedir autorização ao advogado antes de instalar. Se um arquivo falhar, registre o nome e o erro e siga com os outros. Nunca adivinhe o conteúdo de um arquivo que não abriu.
+Extraia o texto de cada `.docx`. Se um arquivo não abrir, registre o nome e o erro e siga com os outros. Nunca adivinhe o conteúdo de um arquivo que não abriu.
 
 ## O que extrair (sempre com trecho literal)
 
@@ -31,4 +27,4 @@ Grave `ALMA-<Nome>/analise-corpus.md` com:
 
 Se um padrão não tiver prova em pelo menos uma peça, não o registre. Amostra pequena gera poucos padrões, e isso é correto.
 
-Responda ao agente principal com 3 linhas: quantas peças analisou, os 2 padrões mais fortes e se houve falha.
+Ao terminar, diga ao advogado em 3 linhas: quantas peças analisou, os 2 padrões mais fortes e se houve falha.

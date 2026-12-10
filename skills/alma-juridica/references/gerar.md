@@ -10,11 +10,11 @@ Leia `ALMA-*/entrevista-progresso.md`.
 
 ## Passo 2 — Corpus
 
-Se existir `ALMA-*/analise-corpus.md` e ela cobrir todas as peças da pasta, use-a. Se não, dispare o agente `extrator-corpus` e espere o resultado antes de seguir.
+Se existir `ALMA-*/analise-corpus.md` e ela cobrir todas as peças da pasta, use-a. Se não, faça a análise (`references/analise-pecas.md`) antes de seguir.
 
 ## Passo 3 — Gerar
 
-Leia `${CLAUDE_PLUGIN_ROOT}/skills/alma-juridica/references/templates.md` e escreva, dentro de `ALMA-<Nome>/`:
+Leia `references/templates.md` e escreva, dentro de `ALMA-<Nome>/`:
 
 - `ALMA.md` — 12 seções, nessa ordem.
 - `VOZ.md` — só os registros que ele marcou no aquecimento, mais "O que atravessa todos os registros".

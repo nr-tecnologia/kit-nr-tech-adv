@@ -258,8 +258,8 @@ Referência de julgado é sempre à esquerda.
 
 ## 6. Armadilhas técnicas
 
-- **Bug do docx-js**: imagens são salvas como `.undefined`. Corrigir com Python
-  `zipfile`, renomeando a mídia e atualizando as referências em `.rels`.
+- **Bug do docx-js**: imagens são salvas como `.undefined`. Corrigir abrindo o pacote
+  do .docx, renomeando a mídia e atualizando as referências em `.rels`.
 - Tabelas devem ter `layout: FIXED` e `tblCellMar{left:10, right:10}`.
 - `cantSplit` em toda `TableRow` de elemento gráfico, para não quebrar entre páginas.
 - `keepNext` + `keepLines` em títulos e tópicos.
