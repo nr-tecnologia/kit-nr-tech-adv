@@ -78,7 +78,7 @@ Antes de escrever qualquer afirmação factual, classificar a origem em **UMA** 
 Para qualquer dado da Categoria B, **antes de escrevê-lo**, executar:
 
 ```
-[1] web_search com termos específicos do julgado/dispositivo
+[1] Buscar na web com termos específicos do julgado/dispositivo
 [2] Tentar fonte primária: sites oficiais do STJ e do STF, portal do Planalto,
     sites oficiais de TJs/TRFs, DJe
 [3] Fontes secundárias (Migalhas, ConJur, Dizer o Direito, JusBrasil)
