@@ -67,7 +67,7 @@ Antes de escrever qualquer afirmação factual, classificar a origem em **UMA** 
 | ✅ Categoria A — VERIFICADO | ⚠️ Categoria B — PRECISA VERIFICAR | ❌ Categoria C — NÃO USAR |
 |---|---|---|
 | Está nos autos do processo (citado pelo usuário) | Lembrança do modelo sem fonte | Inventado / "construído por analogia" |
-| Foi confirmado em web_search com fonte oficial | Mencionado em blog/site secundário | Composição de pedaços de várias fontes |
+| Foi confirmado em busca na web com fonte oficial | Mencionado em blog/site secundário | Composição de pedaços de várias fontes |
 | Texto literal de lei (Planalto/CF/Códigos) | Citação parafraseada sem fonte | Número/Relator "deduzido" |
 | Documento oficial (DJe, acórdão, ementário) | Resumo de notícia jornalística | Data "estimada" |
 
@@ -308,4 +308,4 @@ Uma citação inventada por i.a. não deixa de ser responsabilidade do advogado 
 
 ---
 
-*Licença CC BY-NC 4.0 (veja o LICENSE do plugin).*
+*Licença CC BY-NC 4.0.*
